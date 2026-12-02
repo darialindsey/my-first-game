@@ -23,6 +23,7 @@ const questionsAsked = document.getElementById("");
 //declaring variable for answers from 8 ball and history
 const answeredQuestions = document.getElementById("");
 //the stored answers should be shown on-click 
+//add .addEventListener() for click function and connect to getAnswers()
 
 
 
