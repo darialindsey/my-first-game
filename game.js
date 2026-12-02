@@ -9,5 +9,11 @@ const answers = [
     "Yes.", 
     "No.", 
     "Of course!",
-    "I don't see why not :)"
+    "I don't see why not :)",
+    "Hazy, try again.", 
+    "Don't count on it.",
+    "My sources say no.", 
+    "My sources say yes.",
+    "Ask again later.",
+    "Maybe."
 ];
