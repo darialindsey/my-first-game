@@ -1,3 +1,4 @@
+//added first array with list of possible 8-ball answers to yes/no questions
 const answers = [
     "Without a doubt.", 
     "All the signs point to yes",
@@ -7,5 +8,6 @@ const answers = [
     "I'd say most likely!", 
     "Yes.", 
     "No.", 
-    "Of course!"
+    "Of course!",
+    "I don't see why not :)"
 ];

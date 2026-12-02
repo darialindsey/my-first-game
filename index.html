@@ -2,7 +2,7 @@
 <html lang="en">
 <Head>
 <meta charset UTF-8>
-<meta name="viewport" content="device=device-width" initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My first Game</title>
 <link rel="stylesheet" href="./style.css">
 </Head>
@@ -11,13 +11,17 @@
         <h1>Magic 8-Ball</h1>
     </header>
     <main>
+    <!--added label + input for asking yes/no question and button -->
     <label for="question">Ask a yes or no question:</label>
     <input type="text" id="question" placeholder="Will it rain tomorrow?">
+    <!--created "shake" button to function as if you are shaking 8-ball in real life-->
     <button id="shake-button" type="button">Shake</button>
+    <!--added answer area here for 8-ball to answer yes/no questions-->
     <p id="answer">Ask a question to begin.</p>
 
     </main>
     <footer>
+        <!--linked game.js in footer-->
         <script src="game.js"></script>
     </footer>
     
