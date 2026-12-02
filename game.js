@@ -17,6 +17,14 @@ const answers = [
     "Ask again later.",
     "Maybe."
 ];
+//connecting the button on index html
+// declaring variable for questions asked to 8 ball
+const questionsAsked = document.getElementById("");
+//declaring variable for answers from 8 ball and history
+const answeredQuestions = document.getElementById("");
+//the stored answers should be shown on-click 
+
+
 
 //creating a function to get answer. the function needs to be able to iterate through answers and choose one at random each time the button is pressed, or magic 8-ball shook.
 function getAnswers() {
