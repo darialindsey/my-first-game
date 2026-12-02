@@ -17,3 +17,10 @@ const answers = [
     "Ask again later.",
     "Maybe."
 ];
+
+//creating a function to get answer. the function needs to be able to iterate through answers and choose one at random each time the button is pressed, or magic 8-ball shook.
+function getAnswers() {
+//declare variables such as random, need to research specific random() function
+//function should return an answer[]
+    return answers[];
+}
