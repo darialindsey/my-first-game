@@ -27,6 +27,9 @@ const answeredQuestions = document.getElementById("answered");
 //the stored answers should be shown on-click 
 //add .addEventListener() for click function and connect to getAnswers()
 
+let shakeCount = 0;
+let answerHistory= []; 
+
 
 
 //creating a function to get answer. the function needs to be able to iterate through answers and choose one at random each time the button is pressed, or magic 8-ball shook.
