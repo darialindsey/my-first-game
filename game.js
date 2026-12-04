@@ -5,7 +5,7 @@ const answers = [
     "Indubitably.",
     "It is written in the stars, therefore it is certain.", 
     "Not quite yet, try again.", 
-    "I'd say most likely!", 
+    "I'd say most likely!",
     "Yes.", 
     "No.", 
     "Of course!",
@@ -17,7 +17,7 @@ const answers = [
     "Ask again later.",
     "Maybe."
 ];
-//connecting the button on index html
+//connecting the button on index html 
 // declaring variable for questions asked to 8 ball
 const questionsAsked = document.getElementById("");
 //declaring variable for answers from 8 ball and history
