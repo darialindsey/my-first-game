@@ -35,6 +35,13 @@ function getRandomIndex(arrayLength) { //function to iterate through answers arr
     return Math.floor(Math.random() * arrayLength); //multiplied by array length because random only generates decimals between 0 + .999, so to make sure it goes through the whole array.Math.random drops any decimal and returns a whole answer
 }
 //missing function for Date.set.time requirements
+function getDateTimestamp() {
+//timestamps will change from initial "shake" after subsequent "shakes"
+//initating a "base" date inside scope of function because it will only exist here
+//if initiating a "base" date, logic says to initiate another varirable to hold other date data
+const baseDate = ;
+const newDate = ;
+}
 //next a function for stats such as number of shakes and answer history
 function updateStats() {
 //shake count should increase each "shake" or button click 
