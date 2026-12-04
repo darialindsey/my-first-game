@@ -1,4 +1,5 @@
 //added first array with list of possible 8-ball answers to yes/no questions
+//answers are global variables that will exist after breaks and first function
 const answers = [
     "Without a doubt.", 
     "All the signs point to yes",
@@ -18,10 +19,11 @@ const answers = [
     "Maybe."
 ];
 //connecting the button on index html 
+const shakeButton = document.getElementById("shake-button");
 // declaring variable for questions asked to 8 ball
-const questionsAsked = document.getElementById("");
+const questionsAsked = document.getElementById("questions");
 //declaring variable for answers from 8 ball and history
-const answeredQuestions = document.getElementById("");
+const answeredQuestions = document.getElementById("answered");
 //the stored answers should be shown on-click 
 //add .addEventListener() for click function and connect to getAnswers()
 
