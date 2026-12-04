@@ -27,8 +27,15 @@ const answeredQuestions = document.getElementById("answered");
 //the stored answers should be shown on-click 
 //add .addEventListener() for click function and connect to getAnswers()
 
-let shakeCount = 0;
-let answerHistory= []; 
+let shakeCount = 0; //number of "shakes" or button presses
+let answerHistory= []; //stores history of answers
+
+function getRandomIndex() { //function to iterate through answers array randomly
+    return Math.floor(Math.random() */)/multiplied because random generates decimals between 0 + .999
+
+}
+
+
 
 
 
