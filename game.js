@@ -66,5 +66,14 @@ const hint = nestedHints[0][1]; //this will display the first inner array and th
 answerHistory.push() //adds new entry to the end of answerHistory array
 answerHistory.shift() //adds new entry to the beginning of answerHistory array 
 
-
+if (answerHistory.length > 0) {
+    answerHistory[0] = `Latest (#$shakeCount}): ${chosenAnswer}`;
+}
+if (answerHistory.length > 8) {
+    answerHistory.pop();
+}
+if (answerHistory.length > 5) {
+    answerHistory.shift();
+}
+return `${chosenAnswer} | Length: ${questionLength} | Starts with: "${firstChar}" | Hint: ${hint}`;
 
