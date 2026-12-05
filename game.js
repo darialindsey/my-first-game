@@ -40,9 +40,9 @@ function getDateTimestamp() {
 //initating a "base" date inside scope of function because it will only exist here
 //if initiating a "base" date, logic says to initiate another variable to hold other date data
 //function should return new timestamp after each question asked
-const baseDate = ;
-const newDate = ;
-return newDate;
+const baseDate = new Date();
+const adjustedDate = new Date(baseDate.getTime());
+return adjustedDate.toLocaleTimeString();
 }
 //next a function for stats such as number of shakes and answer history
 //the function takes three inputs: users question (or question asked), the randomly chosen answer and timestamp.
