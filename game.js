@@ -56,7 +56,15 @@ shakeCount ++;
 //javascript needs to be able to check that there is a question that was asked
 const questionLength = questionText.length; //counts how many characters there are in the question in user input field
 const firstChar = questionText[0]; //checking that there is a character at index 0 in user input field
+//need to fulfil nesting requirement with nested arrays
+const nestedHints = [ 
+    ["Keep it short and sweet", "Ask a yes/no question"]
+    ["Shake again if unsure"]
+];
+const hint = nestedHints[0][1]; //this will display the first inner array and the second properties in that nested array
+//in order to concatenate an answer history and continually add the newest history to the top of the history list
+answerHistory.push() //adds new entry to the end of answerHistory array
+answerHistory.shift() //adds new entry to the beginning of answerHistory array 
 
-//need to fulfil nesting requirement with
 
 
