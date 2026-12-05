@@ -19,6 +19,7 @@ const answers = [
     "Ask again later.",
     "Maybe."
 ];
+
 //connecting the button on index html 
 const shakeButton = document.getElementById("shake-button");
 // declaring variable for questions asked to 8 ball
@@ -35,6 +36,7 @@ function getRandomIndex(arrayLength) { //function to iterate through answers arr
     return Math.floor(Math.random() * arrayLength); //multiplied by array length because random only generates decimals between 0 + .999, so to make sure it goes through the whole array.Math.random drops any decimal and returns a whole answer
 }
 //missing function for Date.set.time requirements
+
 function getDateTimestamp() {
 //timestamps will change from initial "shake" after subsequent "shakes"
 //initating a "base" date inside scope of function because it will only exist here
@@ -44,15 +46,17 @@ const baseDate = new Date();
 const adjustedDate = new Date(baseDate.getTime());
 return adjustedDate.toLocaleTimeString();
 }
+
 //next a function for stats such as number of shakes and answer history
 //the function takes three inputs: users question (or question asked), the randomly chosen answer and timestamp.
-
-
 function updateStats(questionText, chosenAnswer, timestamp) {
 //shake count should increase each "shake" or button click 
 shakeCount ++; 
 }
 //javascript needs to be able to check that there is a question that was asked
+const questionLength = questionText.length; //counts how many characters there are in the question in user input field
+const firstChar = questionText[0]; //checking that there is a character at index 0 in user input field
 
+//need to fulfil nesting requirement with
 
 
