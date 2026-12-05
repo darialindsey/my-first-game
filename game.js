@@ -38,15 +38,21 @@ function getRandomIndex(arrayLength) { //function to iterate through answers arr
 function getDateTimestamp() {
 //timestamps will change from initial "shake" after subsequent "shakes"
 //initating a "base" date inside scope of function because it will only exist here
-//if initiating a "base" date, logic says to initiate another varirable to hold other date data
+//if initiating a "base" date, logic says to initiate another variable to hold other date data
+//function should return new timestamp after each question asked
 const baseDate = ;
 const newDate = ;
+return newDate;
 }
 //next a function for stats such as number of shakes and answer history
-function updateStats() {
+//the function takes three inputs: users question (or question asked), the randomly chosen answer and timestamp.
+
+
+function updateStats(questionText, chosenAnswer, timestamp) {
 //shake count should increase each "shake" or button click 
 shakeCount ++; 
 }
+//javascript needs to be able to check that there is a question that was asked
 
 
 
