@@ -20,6 +20,11 @@ const answers = [
     "Maybe."
 ];
 
+const nestedHints = [ 
+    ["Keep it short and sweet", "Ask a yes/no question"],
+    ["Shake again if unsure"]
+];
+
 //connecting the button on index html 
 const shakeButton = document.getElementById("shake-button");
 // declaring variable for questions asked to 8 ball
@@ -32,18 +37,23 @@ const answeredQuestions = document.getElementById("answered");
 let shakeCount = 0; //number of "shakes" or button clicks
 let answerHistory= []; //stores history of answers
 
+const questionInput = document.getElementById(""); //missing pieces, forgot to reference input, shake button and answer display
+const shakeButton = document.getElementById("");
+const answerDisplay = document.getElementByID("");
+
 function getRandomIndex(arrayLength) { //function to iterate through answers array randomly
     return Math.floor(Math.random() * arrayLength); //multiplied by array length because random only generates decimals between 0 + .999, so to make sure it goes through the whole array.Math.random drops any decimal and returns a whole answer
 }
 //missing function for Date.set.time requirements
 
-function getDateTimestamp() {
+function getDateTimestamp(offsetMS = 0) {
 //timestamps will change from initial "shake" after subsequent "shakes"
 //initating a "base" date inside scope of function because it will only exist here
 //if initiating a "base" date, logic says to initiate another variable to hold other date data
 //function should return new timestamp after each question asked
 const baseDate = new Date();
 const adjustedDate = new Date(baseDate.getTime());
+adjustedDate.setTime(adjustedDate.getTime() + offsetMS);
 return adjustedDate.toLocaleTimeString();
 }
 
@@ -52,19 +62,17 @@ return adjustedDate.toLocaleTimeString();
 function updateStats(questionText, chosenAnswer, timestamp) {
 //shake count should increase each "shake" or button click 
 shakeCount ++; 
-}
+
 //javascript needs to be able to check that there is a question that was asked
 const questionLength = questionText.length; //counts how many characters there are in the question in user input field
+
 const firstChar = questionText[0]; //checking that there is a character at index 0 in user input field
 //need to fulfil nesting requirement with nested arrays
-const nestedHints = [ 
-    ["Keep it short and sweet", "Ask a yes/no question"]
-    ["Shake again if unsure"]
-];
+
 const hint = nestedHints[0][1]; //this will display the first inner array and the second properties in that nested array
 //in order to concatenate an answer history and continually add the newest history to the top of the history list
-answerHistory.push() //adds new entry to the end of answerHistory array
-answerHistory.shift() //adds new entry to the beginning of answerHistory array 
+answerHistory.push(`${questionText} -> ${chosenAnswer} (${timestamp})`); //adds new entry to the end of answerHistory array
+answerHistory.unshift(`Shake #${shakeCount}: ${chosenAnswer}`); //adds new entry to the beginning of answerHistory array 
 
 if (answerHistory.length > 0) {
     answerHistory[0] = `Latest (#$shakeCount}): ${chosenAnswer}`;
@@ -76,4 +84,7 @@ if (answerHistory.length > 5) {
     answerHistory.shift();
 }
 return `${chosenAnswer} | Length: ${questionLength} | Starts with: "${firstChar}" | Hint: ${hint}`;
+}
+
+
 
