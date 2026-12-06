@@ -37,9 +37,9 @@ const answeredQuestions = document.getElementById("answered");
 let shakeCount = 0; //number of "shakes" or button clicks
 let answerHistory= []; //stores history of answers
 
-const questionInput = document.getElementById(""); //missing pieces, forgot to reference input, shake button and answer display
-const shakeButton = document.getElementById(""); //references "shake" button
-const answerDisplay = document.getElementByID(""); //references answer display
+const questionInput = document.getElementById("question"); //missing pieces, forgot to reference input, shake button and answer display
+const shakeButton = document.getElementById("shake-button"); //references "shake" button
+const answerDisplay = document.getElementByID("answer"); //references answer display
 
 function getRandomIndex(arrayLength) { //function to iterate through answers array randomly
     return Math.floor(Math.random() * arrayLength); //multiplied by array length because random only generates decimals between 0 + .999, so to make sure it goes through the whole array.Math.random drops any decimal and returns a whole answer
@@ -86,5 +86,18 @@ if (answerHistory.length > 5) { //next, if the array still has more than 5 items
 return `${chosenAnswer} | Length: ${questionLength} | Starts with: "${firstChar}" | Hint: ${hint}`;
 } // return joins all stats together
 
+function handleShake() {
+    const userQuestion = questionInput.value.trim();
+
+    if (userQuestion.length === 0) {
+        answerDisplay.textContent = "Please enter a yes/no question before shaking.";
+        return; 
+    }
+    const randomIndex = 
+    const answer =
+    const timestamp = 
+
+    answerDisplay.textContent = updateStats
+}
 
 
