@@ -38,8 +38,8 @@ let shakeCount = 0; //number of "shakes" or button clicks
 let answerHistory= []; //stores history of answers
 
 const questionInput = document.getElementById(""); //missing pieces, forgot to reference input, shake button and answer display
-const shakeButton = document.getElementById("");
-const answerDisplay = document.getElementByID("");
+const shakeButton = document.getElementById(""); //references "shake" button
+const answerDisplay = document.getElementByID(""); //references answer display
 
 function getRandomIndex(arrayLength) { //function to iterate through answers array randomly
     return Math.floor(Math.random() * arrayLength); //multiplied by array length because random only generates decimals between 0 + .999, so to make sure it goes through the whole array.Math.random drops any decimal and returns a whole answer
@@ -74,17 +74,17 @@ const hint = nestedHints[0][1]; //this will display the first inner array and th
 answerHistory.push(`${questionText} -> ${chosenAnswer} (${timestamp})`); //adds new entry to the end of answerHistory array
 answerHistory.unshift(`Shake #${shakeCount}: ${chosenAnswer}`); //adds new entry to the beginning of answerHistory array 
 
-if (answerHistory.length > 0) {
+if (answerHistory.length > 0) { //checks if the array is empty, places string at index 0 
     answerHistory[0] = `Latest (#$shakeCount}): ${chosenAnswer}`;
 }
-if (answerHistory.length > 8) {
+if (answerHistory.length > 8) { //if the answerHistory array has more than 8 items, remove the last item from the end
     answerHistory.pop();
 }
-if (answerHistory.length > 5) {
+if (answerHistory.length > 5) { //next, if the array still has more than 5 items, remove an item from the front
     answerHistory.shift();
 }
 return `${chosenAnswer} | Length: ${questionLength} | Starts with: "${firstChar}" | Hint: ${hint}`;
-}
+} // return joins all stats together
 
 
 
