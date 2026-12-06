@@ -25,21 +25,12 @@ const nestedHints = [
     ["Shake again if unsure"]
 ];
 
-//connecting the button on index html 
-const shakeButton = document.getElementById("shake-button");
-// declaring variable for questions asked to 8 ball
-const questionsAsked = document.getElementById("questions");
-//declaring variable for answers from 8 ball and history
-const answeredQuestions = document.getElementById("answered");
-//the stored answers should be shown on-click 
-//add .addEventListener() for click function and connect to getAnswers()
-
 let shakeCount = 0; //number of "shakes" or button clicks
 let answerHistory= []; //stores history of answers
 
 const questionInput = document.getElementById("question"); //missing pieces, forgot to reference input, shake button and answer display
 const shakeButton = document.getElementById("shake-button"); //references "shake" button
-const answerDisplay = document.getElementByID("answer"); //references answer display
+const answerDisplay = document.getElementById("answer"); //references answer display
 
 function getRandomIndex(arrayLength) { //function to iterate through answers array randomly
     return Math.floor(Math.random() * arrayLength); //multiplied by array length because random only generates decimals between 0 + .999, so to make sure it goes through the whole array.Math.random drops any decimal and returns a whole answer
@@ -51,10 +42,10 @@ function getDateTimestamp(offsetMS = 0) {
 //initating a "base" date inside scope of function because it will only exist here
 //if initiating a "base" date, logic says to initiate another variable to hold other date data
 //function should return new timestamp after each question asked
-const baseDate = new Date();
-const adjustedDate = new Date(baseDate.getTime());
-adjustedDate.setTime(adjustedDate.getTime() + offsetMS);
-return adjustedDate.toLocaleTimeString();
+const baseDate = new Date(); //date object holds axact current date
+const adjustedDate = new Date(baseDate.getTime()); //creates new array for adjusted time
+adjustedDate.setTime(adjustedDate.getTime() + offsetMS); //updates adjustedDate by adding 500 milliseconds
+return adjustedDate.toLocaleTimeString(); //converts adjustedDate into local time
 }
 
 //next a function for stats such as number of shakes and answer history
@@ -75,7 +66,7 @@ answerHistory.push(`${questionText} -> ${chosenAnswer} (${timestamp})`); //adds 
 answerHistory.unshift(`Shake #${shakeCount}: ${chosenAnswer}`); //adds new entry to the beginning of answerHistory array 
 
 if (answerHistory.length > 0) { //checks if the array is empty, places string at index 0 
-    answerHistory[0] = `Latest (#$shakeCount}): ${chosenAnswer}`;
+    answerHistory[0] = `Latest (#${shakeCount}): ${chosenAnswer}`;
 }
 if (answerHistory.length > 8) { //if the answerHistory array has more than 8 items, remove the last item from the end
     answerHistory.pop();
@@ -87,17 +78,22 @@ return `${chosenAnswer} | Length: ${questionLength} | Starts with: "${firstChar}
 } // return joins all stats together
 
 function handleShake() {
-    const userQuestion = questionInput.value.trim();
+    const userQuestion = questionInput.value.trim(); //reads question input and strips extra space with .trim()
 
-    if (userQuestion.length === 0) {
+    if (userQuestion.length === 0) { //reminds user to ask a question before "shaking"
         answerDisplay.textContent = "Please enter a yes/no question before shaking.";
         return; 
     }
-    const randomIndex = 
-    const answer =
-    const timestamp = 
-
-    answerDisplay.textContent = updateStats
+    const randomIndex = getRandomIndex(answers.length); //gets a random index for answers array
+    const selectedAnswer = answers[randomIndex]; //selects the matching answer to userQuestion
+    const timestamp = getDateTimestamp(500); //adds 500 milliseconds to timestamp
+//passes three values into answer.Display.textContent and returns full string on page
+    answerDisplay.textContent = updateStats(
+        userQuestion,
+        selectedAnswer, 
+        timestamp
+    );
 }
-
+//listens for clicks on the shake button and calls function each time
+shakeButton.addEventListener("click", handleShake);
 
